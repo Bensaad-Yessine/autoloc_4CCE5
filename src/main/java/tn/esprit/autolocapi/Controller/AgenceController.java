@@ -6,11 +6,12 @@ import lombok.AllArgsConstructor;
 import org.springframework.web.bind.annotation.*;
 import tn.esprit.autolocapi.domain.Agence;
 import tn.esprit.autolocapi.service.IAgenceService;
+import tn.esprit.autolocapi.web.dto.VehiculesParAgenceDTO;
 
 import java.util.List;
 
 @RestController
-@RequestMapping("/Agence")
+@RequestMapping({"/Agence", "/api/agences"})
 @AllArgsConstructor
 @Tag(name="gestion de agences", description = "Crud")
 public class AgenceController {
@@ -41,5 +42,23 @@ public class AgenceController {
     @PostMapping("/ajouterAgenceEtAffecterVehicules")
     public Agence ajouterAgenceEtAffecterVehicules(@RequestBody Agence agence) {
         return agenceService.ajouterAgenceEtAffecterVehicules(agence);
+    }
+
+    @GetMapping("/ville")
+    @Operation(summary = "Rechercher les agences par ville")
+    public List<Agence> rechercherParVille(@RequestParam String ville) {
+        return agenceService.rechercherParVille(ville);
+    }
+
+    @GetMapping("/nom/termine-par")
+    @Operation(summary = "Rechercher les agences dont le nom se termine par un texte")
+    public List<Agence> rechercherNomSeTerminantPar(@RequestParam String suffixe) {
+        return agenceService.rechercherNomSeTerminantPar(suffixe);
+    }
+
+    @GetMapping("/vehicules/count")
+    @Operation(summary = "Compter les véhicules par agence")
+    public List<VehiculesParAgenceDTO> countVehiculesByAgence() {
+        return agenceService.countVehiculesByAgence();
     }
 }

@@ -1,5 +1,6 @@
 package tn.esprit.autolocapi.domain;
 
+import com.fasterxml.jackson.annotation.JsonBackReference;
 import jakarta.persistence.*;
 import lombok.* ;
 import org.hibernate.mapping.List;
@@ -22,5 +23,6 @@ public class Employe {
     private RoleEmploye role ;
     @ManyToOne
     @JoinColumn(name = "agence_id")
+    @JsonBackReference
     Agence agence ;
 }

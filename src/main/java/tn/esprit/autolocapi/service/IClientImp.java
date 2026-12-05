@@ -3,6 +3,8 @@ package tn.esprit.autolocapi.service;
 import lombok.AllArgsConstructor;
 import tn.esprit.autolocapi.domain.Client;
 import tn.esprit.autolocapi.repository.ClientRepository;
+import tn.esprit.autolocapi.repository.ReservationRepository;
+import tn.esprit.autolocapi.web.dto.ReservationsParClientDTO;
 import org.springframework.stereotype.Service;
 import tn.esprit.autolocapi.repository.VehiculeRepository;
 
@@ -12,6 +14,7 @@ import java.util.List;
 public class IClientImp implements IClientService{
 
     private final ClientRepository clientRepository;
+    private final ReservationRepository reservationRepository;
 
     @Override
     public List<Client> listerClients() {
@@ -37,5 +40,14 @@ public class IClientImp implements IClientService{
     @Override
     public Client getClientById(Long idclient) {
         return clientRepository.findById(idclient).orElse(null);
+    }
+
+    @Override
+    public List<ReservationsParClientDTO> countReservationsByClient() {
+        return reservationRepository.countReservationsByClient().stream()
+                .map(row -> new ReservationsParClientDTO(
+                        row[0] == null ? null : ((Number) row[0]).longValue(),
+                        ((Number) row[1]).longValue()))
+                .toList();
     }
 }

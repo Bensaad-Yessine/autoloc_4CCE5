@@ -7,6 +7,7 @@ import tn.esprit.autolocapi.repository.AgenceRepository;
 import tn.esprit.autolocapi.domain.Agence;
 import lombok.AllArgsConstructor;
 import tn.esprit.autolocapi.repository.VehiculeRepository;
+import tn.esprit.autolocapi.web.dto.VehiculesParAgenceDTO;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -58,6 +59,25 @@ public class IAgenceImp implements IAgenceService {
             vehiculeRepository.save(vehicule);
         }
         return a;
+    }
+
+    @Override
+    public List<Agence> rechercherParVille(String ville) {
+        return agenceRepository.findByVille(ville);
+    }
+
+    @Override
+    public List<Agence> rechercherNomSeTerminantPar(String suffixe) {
+        return agenceRepository.findByNomEndingWith(suffixe);
+    }
+
+    @Override
+    public List<VehiculesParAgenceDTO> countVehiculesByAgence() {
+        return vehiculeRepository.countVehiculesByAgence().stream()
+                .map(row -> new VehiculesParAgenceDTO(
+                        row[0] == null ? null : ((Number) row[0]).longValue(),
+                        ((Number) row[1]).longValue()))
+                .toList();
     }
 
 }

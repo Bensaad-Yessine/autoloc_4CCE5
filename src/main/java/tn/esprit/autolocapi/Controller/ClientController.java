@@ -1,15 +1,19 @@
 package tn.esprit.autolocapi.Controller;
 
 import lombok.AllArgsConstructor;
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import org.springframework.web.bind.annotation.*;
 import tn.esprit.autolocapi.domain.Client;
 import tn.esprit.autolocapi.service.IClientService;
+import tn.esprit.autolocapi.web.dto.ReservationsParClientDTO;
 
 import java.util.List;
 
 @RestController
-@RequestMapping("/Client")
+@RequestMapping({"/Client", "/api/clients"})
 @AllArgsConstructor
+@Tag(name = "Clients", description = "Opérations sur les clients et leurs réservations")
 public class ClientController {
     private final IClientService clientService;
 
@@ -36,5 +40,11 @@ public class ClientController {
     @GetMapping("/all")
     public List<Client> getAllClients() {
         return clientService.listerClients();
+    }
+
+    @GetMapping("/reservations/count")
+    @Operation(summary = "Compter les réservations par client")
+    public List<ReservationsParClientDTO> countReservationsByClient() {
+        return clientService.countReservationsByClient();
     }
 }
