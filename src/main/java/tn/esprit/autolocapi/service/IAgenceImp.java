@@ -8,7 +8,10 @@ import tn.esprit.autolocapi.domain.Agence;
 import lombok.AllArgsConstructor;
 import tn.esprit.autolocapi.repository.VehiculeRepository;
 import tn.esprit.autolocapi.web.dto.VehiculesParAgenceDTO;
-
+import org.springframework.scheduling.annotation.Scheduled;
+import java.time.LocalDateTime;
+import java.time.ZoneId;
+import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -79,5 +82,21 @@ public class IAgenceImp implements IAgenceService {
                         ((Number) row[1]).longValue()))
                 .toList();
     }
+    @Override
+    @Scheduled(fixedDelay = 120000)
+    public void suivreNombreAgences(){
+        List<Agence> agences = agenceRepository.findAll();
 
+        // Afficher le résultat
+        System.out.println("===== SUIVI DES AGENCES =====");
+
+        System.out.println("Nombre total d'agences : "
+                + agences.size());
+
+        System.out.println("Date et heure : "
+                + LocalDateTime.now(ZoneId.of("Africa/Tunis"))
+                .format(DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm:ss")));
+
+        System.out.println("=============================");
+    }
 }

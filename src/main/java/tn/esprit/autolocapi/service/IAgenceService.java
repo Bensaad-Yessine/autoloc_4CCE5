@@ -17,4 +17,5 @@ public interface IAgenceService {
     List<Agence> rechercherNomSeTerminantPar(String suffixe);
     List<VehiculesParAgenceDTO> countVehiculesByAgence();
 
+    public void suivreNombreAgences();
 }

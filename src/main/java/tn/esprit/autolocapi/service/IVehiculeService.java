@@ -32,4 +32,6 @@ public interface IVehiculeService {
 	List<Vehicule> rechercherDisponiblesParTarifCroissant();
 	List<Vehicule> listerParTarifDecroissant();
 	List<VehiculeDTO> getVehiculesByAgence(Long idAgence);
+     void actualiserEtatVehicules();
+    public void genererRapportVehicules() ;
 }

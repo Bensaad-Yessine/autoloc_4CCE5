@@ -15,6 +15,10 @@ import tn.esprit.autolocapi.web.dto.VehiculeDTO;
 
 import java.math.BigDecimal;
 import java.util.List;
+import org.springframework.scheduling.annotation.Scheduled;
+import java.time.LocalDateTime;
+import java.time.ZoneId;
+import java.time.format.DateTimeFormatter;
 
 @Service
 @AllArgsConstructor
@@ -136,4 +140,39 @@ public class IVehiculeImp implements IVehiculeService{
 				.map(VehiculeDTO::from)
 				.toList();
 	}
+
+    @Scheduled(initialDelay = 5000 , fixedRate = 60000)
+    @Override
+    public void actualiserEtatVehicules(){
+        List<Vehicule> ListeV =  vehiculeRepository.findAll();
+
+        System.out.println("le nombre des vehicules" +  ListeV.size());
+
+        System.out.println("Date et heure : "
+                + LocalDateTime.now(ZoneId.of("Africa/Tunis"))
+                .format(DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm:ss")));
+        System.out.println("=============================");
+
+    }
+
+    @Override
+    @Scheduled(cron = "0 0 9 * * MON", zone = "Africa/Tunis")
+    public void genererRapportVehicules() {
+        // Récupérer tous les véhicules
+        List<Vehicule> vehicules = vehiculeRepository.findAll();
+
+        // Calculer le nombre total
+        int total = vehicules.size();
+
+        // Générer le rapport
+        System.out.println("===== RAPPORT HEBDOMADAIRE =====");
+
+        System.out.println("Nombre total de véhicules : " + total);
+
+        System.out.println("Date et heure de génération : "
+                + LocalDateTime.now(ZoneId.of("Africa/Tunis"))
+                .format(DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm:ss")));
+
+        System.out.println("================================");
+    }
 }
