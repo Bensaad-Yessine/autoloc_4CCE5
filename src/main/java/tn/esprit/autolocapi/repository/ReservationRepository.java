@@ -7,6 +7,7 @@ import tn.esprit.autolocapi.domain.Reservation;
 import java.time.LocalDate;
 import java.util.List;
 
+import tn.esprit.autolocapi.dto.ReservationResponseDto;
 public interface ReservationRepository extends JpaRepository<Reservation,Long> {
 	List<Reservation> findByDateDebutAfter(LocalDate dateDebut);
 
@@ -17,4 +18,41 @@ public interface ReservationRepository extends JpaRepository<Reservation,Long> {
 
 	@Query("SELECT r.client.idClient, COUNT(r) FROM Reservation r GROUP BY r.client.idClient")
 	List<Object[]> countReservationsByClient();
+
+    @Query("""
+    SELECT new tn.esprit.autolocapi.dto.ReservationResponseDto(
+        r.idReservation,
+        r.dateDebut,
+        r.dateFin,
+        r.statut,
+        c.nom,
+        c.prenom,
+        v.immatriculation,
+        v.marque,
+        v.modele
+    )
+    FROM Reservation r
+    JOIN r.client c
+    JOIN r.vehicule v
+""")
+    List<ReservationResponseDto> getAllReservationsWithClientAndVehicleDetails();
+
+    @Query("""
+SELECT new tn.esprit.autolocapi.dto.ReservationResponseDto(
+        r.idReservation,
+        r.dateDebut,
+        r.dateFin,
+        r.statut,
+        c.nom,
+        c.prenom,
+        v.immatriculation,
+        v.marque,
+        v.modele
+    )
+    FROM Reservation r
+    JOIN r.client c
+    JOIN r.vehicule v
+    where c.idClient = :idClient
+""")
+    List<ReservationResponseDto> getAllReservationsByClient(@Param("idClient") Long idClient);
 }

@@ -6,6 +6,7 @@ import io.swagger.v3.oas.annotations.tags.Tag;
 import org.springframework.format.annotation.DateTimeFormat;
 import org.springframework.web.bind.annotation.*;
 import tn.esprit.autolocapi.domain.Reservation;
+import tn.esprit.autolocapi.dto.ReservationResponseDto;
 import tn.esprit.autolocapi.service.IReservationService;
 import tn.esprit.autolocapi.web.dto.ReservationDTO;
 
@@ -62,5 +63,16 @@ public class ReservationController {
     @Operation(summary = "Lister les réservations d'un client")
     public List<ReservationDTO> getReservationsByClient(@PathVariable Long idClient) {
         return reservationService.getReservationsByClient(idClient);
+    }
+
+    @GetMapping("/api/reservations")
+    @Operation(summary = "Listere tous les réservations avec les détails du client et du véhicule " )
+    public List<ReservationResponseDto> getAllReservationsWithDetails() {
+        return reservationService.getAllReservationByDetails();
+    }
+    @GetMapping("/api/reservations/client/{idClient}")
+    @Operation(summary = "Lister les réservations d'un client avec les détails du client et du véhicule")
+    public List<ReservationResponseDto> getAllReservationDetailesByClient(@PathVariable Long idClient){
+        return reservationService.getReservationsByClientDetailed(idClient);
     }
 }

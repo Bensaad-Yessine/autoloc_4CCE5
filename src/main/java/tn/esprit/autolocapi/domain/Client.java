@@ -25,9 +25,9 @@ public class Client {
     private String email;
     @Column( nullable = false , length = 50)
     private String telephone;
-    @Column( nullable = false , length = 50)
+    @Column(  length = 50)
     private String numPermis;
-    @Column( nullable = false )
+
     private LocalDate dateInscription;
 
     @OneToMany(mappedBy = "client",cascade = CascadeType.ALL,fetch = FetchType.LAZY)
