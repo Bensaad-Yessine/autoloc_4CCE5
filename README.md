@@ -99,3 +99,17 @@ logging.level.tn.esprit.autolocapi=INFO
 ## Prochaine étape — Atelier 2 (Séance 3)
 
 Ajout des associations du modèle AutoLoc (Vehicule ↔ Agence, Client ↔ Reservation, Contrat, Equipement…) avec les stratégies de cascade et de fetch adaptées.
+
+## Démonstration AOP temporaire
+
+Les aspects de journalisation, de mesure des performances et de journalisation
+des exceptions s'appliquent aux méthodes du package `service`. Pour déclencher
+la démonstration au démarrage (appel d'un service client existant, opération
+lente et exception contrôlée), lancez l'application avec :
+
+```powershell
+.\mvnw.cmd spring-boot:run "-Dspring-boot.run.arguments=--autoloc.aop-demo.enabled=true"
+```
+
+Le runner de démonstration est désactivé par défaut. L'appel au service client
+utilise la base configurée pour l'application.
